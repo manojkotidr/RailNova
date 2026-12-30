@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailNova | Smart Railway Travel</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f8f4;
+            color: #263b31;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #173c2d;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: #d4e5d9;
+            font-size: 13px;
+        }
+
+        nav {
+            background: #214d39;
+            padding: 15px 7%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 3px 12px #00000020;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #b8e0b9;
+        }
+
+        .hero {
+            min-height: 390px;
+            padding: 95px 7%;
+            text-align: center;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background:
+                linear-gradient(90deg, #102d22dd, #173c2d88),
+                url("https://images.unsplash.com/photo-1474487548417-781cb71495f3")
+                center/cover no-repeat;
+        }
+
+        .hero h2 {
+            color: white;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #edf5ed;
+            font-size: 17px;
+            max-width: 650px;
+        }
+
+        .hero .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 28px;
+            background: #b5d6a7;
+            color: #173c2d;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .hero .hero-button:hover {
+            background: white;
+            transform: translateY(-3px);
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border: 1px solid #e2ebe2;
+            box-shadow: 0 5px 20px #173c2d0b;
+            scroll-margin-top: 85px;
+        }
+
+        h2 {
+            color: #214d39;
+            margin-bottom: 18px;
+            font-size: 25px;
+        }
+
+        h3 {
+            color: #347653;
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 13px;
+            margin: 7px 4px;
+            border-radius: 8px;
+            border: 1px solid #d3dfd3;
+            background: #fbfdfb;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #347653;
+            box-shadow: 0 0 5px #34765340;
+        }
+
+        button {
+            padding: 13px 20px;
+            margin: 7px 4px;
+            border-radius: 8px;
+            border: none;
+            background: #286345;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #173c2d;
+            transform: translateY(-2px);
+        }
+
+        .train-card {
+            border: 1px solid #e0e9df;
+            padding: 22px;
+            margin: 17px 0;
+            border-radius: 12px;
+            background: #f9fcf8;
+        }
+
+        .available {
+            color: #168348;
+            font-weight: bold;
+        }
+
+        .filling {
+            color: #b77900;
+            font-weight: bold;
+        }
+
+        .soldout {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .alert, .success, .error {
+            padding: 14px;
+            border-radius: 9px;
+            margin: 12px 0;
+        }
+
+        .alert {
+            background: #fff5d9;
+        }
+
+        .success {
+            background: #e6f5e9;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #a00000;
+        }
+
+        .notice {
+            color: #718078;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .progress {
+            background: #e0e9df;
+            height: 15px;
+            border-radius: 20px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: #4c9869;
+            height: 100%;
+        }
+
+        .ticket {
+            background: white;
+            border: 2px dashed #347653;
+            border-radius: 10px;
+            padding: 22px;
+            margin: 15px 0;
+        }
+
+        .ticket h3 {
+            border-bottom: 1px solid #dce8dc;
+            padding-bottom: 10px;
+        }
+
+        .ticket p {
+            margin: 7px 0;
+        }
+
+        footer {
+            background: #173c2d;
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        footer p {
+            margin: 5px;
+            color: #d4e5d9;
+        }
+
+        @media(max-width: 700px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav {
+                padding: 13px 5%;
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 320px;
+                padding: 65px 5%;
+            }
+
+            .hero h2 {
+                font-size: 29px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            input {
+                width: 100%;
+                margin: 7px 0;
+            }
+
+            button {
+                max-width: 100%;
+            }
+        }
+    </style>
+
+    <script>
+        function printTicket(ticketId) {
+            const ticket = document.getElementById(ticketId);
+
+            if (!ticket) {
+                alert("Ticket details not found.");
+                return;
+            }
+
+            const printWindow = window.open("", "_blank");
+
+            if (!printWindow) {
+                alert("Please allow pop-ups to print your ticket.");
+                return;
+            }
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>RailNova Ticket</title>
+                    <style>
+                        body {
+                            font-family: Arial, sans-serif;
+                            padding: 30px;
+                            color: #263b31;
+                        }
+                        .ticket {
+                            border: 2px dashed #347653;
+                            padding: 25px;
+                            border-radius: 10px;
+                            max-width: 650px;
+                            margin: auto;
+                        }
+                        h2 { color: #214d39; }
+                        h3 {
+                            color: #347653;
+                            border-bottom: 1px solid #ccc;
+                            padding-bottom: 10px;
+                        }
+                        p { margin: 12px 0; }
+                    </style>
+                </head>
+                <body>
+                    <div class="ticket">
+                        <h2>RailNova</h2>
+                        <h3>Train Booking Ticket</h3>
+                        ${ticket.innerHTML}
+                    </div>
+                </body>
+                </html>
+            `);
+
+            printWindow.document.close();
+            printWindow.focus();
+
+            printWindow.onload = function() {
+                printWindow.print();
+            };
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>🚆 RailNova</h1>
+        <p>Smart Railway Reservation and Travel System</p>
+    </div>
+    <div>🌿 Travel Smart. Travel Green.</div>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#search">Train Search</a>
+    <a href="#fare-comparison">Fare Comparison</a>
+    <a href="#alternative-trains">Alternative Trains</a>
+    <a href="#booking">Booking</a>
+    <a href="#pnr">PNR Status</a>
+    <a href="#tracking">Live Tracking</a>
+    <a href="#budget">Budget Calculator</a>
+    <a href="#history">Booking History</a>
+    <a href="/lost-found">Lost & Found</a>
+    <a href="/admin">Admin Dashboard</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Discover a Better Way to Travel</h2>
+    <p>
+        Your journey begins here. Search trains, compare fares,
+        book tickets and explore smarter railway travel with RailNova.
+    </p>
+    <a href="#search" class="hero-button">Explore Trains →</a>
+</section>
+
+<main class="container">
+
+    <div th:if="${error != null}" class="error" th:text="${error}"></div>
+    <div th:if="${message != null}" class="success" th:text="${message}"></div>
+
+    <!-- TRAIN SEARCH -->
+
+    <section class="card" id="search">
+        <h2>🔍 Search Trains</h2>
+
+        <form action="/search" method="get">
+            <input type="text" name="source" placeholder="Source station" required>
+            <input type="text" name="destination" placeholder="Destination station" required>
+            <button type="submit">Search Trains</button>
+        </form>
+
+        <form action="/recommend" method="get">
+            <input type="text" name="source" placeholder="Source station" required>
+            <input type="text" name="destination" placeholder="Destination station" required>
+            <button type="submit">Smart Recommendation</button>
+        </form>
+    </section>
+
+    <!-- FARE COMPARISON -->
+
+    <section class="card" id="fare-comparison">
+        <h2>💰 Smart Fare Comparison</h2>
+        <p>Compare train fares and find the best-value option.</p>
+
+        <form action="/compare" method="get">
+            <input type="text" name="source" placeholder="Enter source station" required>
+            <input type="text" name="destination" placeholder="Enter destination station" required>
+            <button type="submit">Compare Fares</button>
+        </form>
+
+        <div th:if="${comparisonTrains != null}">
+            <h3>Comparison Results</h3>
+
+            <div th:if="${#lists.isEmpty(comparisonTrains)}" class="error">
+                No trains found for this route.
+            </div>
+
+            <div th:if="${cheapestTrain != null}" class="success">
+                <h3>🏆 Cheapest Train</h3>
+                <p th:text="${cheapestTrain.trainName}"></p>
+                <p>Fare: ₹<strong th:text="${cheapestTrain.fare}"></strong></p>
+            </div>
+
+            <div th:if="${expensiveTrain != null}" class="alert">
+                <h3>💎 Most Expensive Train</h3>
+                <p th:text="${expensiveTrain.trainName}"></p>
+                <p>Fare: ₹<strong th:text="${expensiveTrain.fare}"></strong></p>
+            </div>
+
+            <div th:if="${bestValueTrain != null}" class="success">
+                <h3>⭐ Best Value Train</h3>
+                <p th:text="${bestValueTrain.trainName}"></p>
+                <p>Fare: ₹<strong th:text="${bestValueTrain.fare}"></strong></p>
+                <p>Duration: <strong th:text="${bestValueTrain.durationHours}"></strong> hours</p>
+                <p class="notice">Best value is estimated using fare per journey hour.</p>
+            </div>
+
+            <div class="train-card" th:each="train : ${comparisonTrains}">
+                <h3 th:text="${train.trainName}"></h3>
+                <p>Fare: ₹<strong th:text="${train.fare}"></strong></p>
+                <p>Duration: <strong th:text="${train.durationHours}"></strong> hours</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALTERNATIVE TRAINS -->
+
+    <section class="card" id="alternative-trains"
+             th:if="${alternativeTrains != null}">
+        <h2>🚆 Smart Alternative Train Suggestions</h2>
+
+        <div th:if="${#lists.isEmpty(alternativeTrains)}" class="error">
+            No alternative trains found for this route.
+        </div>
+
+        <div th:if="${!#lists.isEmpty(alternativeTrains)}">
+            <p>No direct train found. Here are alternative trains sharing your source or destination station.</p>
+
+            <div class="train-card" th:each="train : ${alternativeTrains}">
+                <h3 th:text="${train.trainName}"></h3>
+                <p>Source: <strong th:text="${train.source}"></strong></p>
+                <p>Destination: <strong th:text="${train.destination}"></strong></p>
+                <p>Fare: ₹<strong th:text="${train.fare}"></strong></p>
+                <p>Duration: <strong th:text="${train.durationHours}"></strong> hours</p>
+                <p>Available Seats: <strong th:text="${train.availableSeats}"></strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVAILABLE TRAINS -->
+
+    <section class="card">
+        <h2>🚆 Available Trains</h2>
+
+        <div th:if="${#lists.isEmpty(trains)}">
+            No trains available.
+        </div>
+
+        <div class="train-card" th:each="train : ${trains}">
+            <h3 th:text="${train.trainName}"></h3>
+            <p>Train ID: <strong th:text="${train.id}"></strong></p>
+            <p>Source: <strong th:text="${train.source}"></strong></p>
+            <p>Destination: <strong th:text="${train.destination}"></strong></p>
+            <p>Journey Duration: <strong th:text="${train.durationHours}"></strong> hours</p>
+            <p>Fare: ₹<strong th:text="${train.fare}"></strong></p>
+            <p>Available Seats: <strong th:text="${train.availableSeats}"></strong></p>
+
+            <div th:if="${train.availableSeats > 10}" class="success">
+                <span class="available">✅ Seats Available</span>
+                <p>Good availability. You can proceed with booking.</p>
+            </div>
+
+            <div th:if="${train.availableSeats > 0 and train.availableSeats <= 10}" class="alert">
+                <span class="filling">⚠️ Filling Fast!</span>
+                <p>Only a few seats are remaining.</p>
+            </div>
+
+            <div th:if="${train.availableSeats <= 0}" class="error">
+                <span class="soldout">❌ Sold Out</span>
+                <p>No seats are currently available.</p>
+            </div>
+
+            <form action="/book" method="post" th:if="${train.availableSeats > 0}">
+                <h3>Book This Train</h3>
+                <input type="hidden" name="trainId" th:value="${train.id}">
+                <input type="text" name="passengerName" placeholder="Passenger Name" required>
+                <input type="number" name="age" placeholder="Passenger Age" min="1" max="120" required>
+                <input type="number" name="seats" placeholder="Number of Seats"
+                       min="1" th:max="${train.availableSeats}" required>
+                <button type="submit">Book Ticket</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PNR STATUS AND PRINT TICKET -->
+
+    <section class="card" id="pnr">
+        <h2>🎫 Check PNR Status</h2>
+
+        <form action="/pnr" method="get">
+            <input type="text" name="pnr" placeholder="Enter PNR Number" required>
+            <button type="submit">Check PNR</button>
+        </form>
+
+        <div th:if="${pnrResult != null}" class="success">
+            <div id="pnr-ticket" class="ticket">
+                <h3>🎫 RailNova Booking Ticket</h3>
+
+                <p>PNR: <strong th:text="${pnrResult.pnr}"></strong></p>
+                <p>Passenger: <strong th:text="${pnrResult.passengerName}"></strong></p>
+                <p>Age: <strong th:text="${pnrResult.age}"></strong></p>
+                <p>Train: <strong th:text="${pnrResult.train.trainName}"></strong></p>
+                <p>Source: <strong th:text="${pnrResult.train.source}"></strong></p>
+                <p>Destination: <strong th:text="${pnrResult.train.destination}"></strong></p>
+                <p>Seats: <strong th:text="${pnrResult.seats}"></strong></p>
+                <p>Status: <strong th:text="${pnrResult.status}"></strong></p>
+                <p>Total Fare: ₹<strong th:text="${pnrResult.totalFare}"></strong></p>
+                <p>Booking Date: <strong th:text="${pnrResult.bookingDate}"></strong></p>
+                <p>Thank you for choosing RailNova!</p>
+            </div>
+
+            <button type="button" onclick="printTicket('pnr-ticket')">
+                🖨️ Print / Save Ticket as PDF
+            </button>
+        </div>
+    </section>
+
+    <!-- LIVE TRAIN TRACKING -->
+
+    <section class="card" id="tracking">
+        <h2>📍 Live Train Tracking</h2>
+        <p>Enter your train number to view tracking information.</p>
+
+        <form action="/tracking" method="get">
+            <input type="text" name="trainNumber"
+                   placeholder="Enter Train Number (Example: 12627)" required>
+            <button type="submit">Track Train</button>
+        </form>
+
+        <div th:if="${trackingResult != null}" class="train-card">
+            <h3 th:text="${trackingResult.trainName}"></h3>
+            <p>Train Number: <strong th:text="${trackingResult.trainNumber}"></strong></p>
+            <p>Current Station: <strong th:text="${trackingResult.currentStation}"></strong></p>
+            <p>Next Station: <strong th:text="${trackingResult.nextStation}"></strong></p>
+            <p>Status: <strong th:text="${trackingResult.status}"></strong></p>
+            <p>Journey Progress: <strong th:text="${trackingResult.progress + '%'}"></strong></p>
+
+            <div class="progress">
+                <div class="progress-bar"
+                     th:style="'width:' + ${trackingResult.progress} + '%'"></div>
+            </div>
+
+            <div th:if="${estimatedArrival != null}" class="success">
+                <h3>⏰ Estimated Arrival Time</h3>
+                <p>Estimated remaining journey:</p>
+                <h2 th:text="${estimatedArrival}"></h2>
+                <p class="notice">This is a sample estimate based on demonstration journey duration and progress.</p>
+            </div>
+        </div>
+
+        <p class="notice">
+            Tracking currently displays demonstration data.
+            It is not connected to actual railway GPS or live railway data.
+        </p>
+    </section>
+
+    <!-- TRAVEL BUDGET -->
+
+    <section class="card" id="budget">
+        <h2>💰 Travel Budget Calculator</h2>
+
+        <form action="/budget" method="post">
+            <input type="number" step="0.01" name="fare"
+                   placeholder="Ticket fare per person" min="0" required>
+            <input type="number" name="passengers"
+                   placeholder="Number of passengers" min="1" required>
+            <input type="number" step="0.01" name="food"
+                   placeholder="Food expenses" min="0" required>
+            <input type="number" step="0.01" name="localTravel"
+                   placeholder="Local travel expenses" min="0" required>
+            <button type="submit">Calculate Budget</button>
+        </form>
+
+        <div th:if="${budget != null}" class="success">
+            <h3>Estimated Travel Budget</h3>
+            <h2>₹<span th:text="${budget}"></span></h2>
+        </div>
+    </section>
+
+    <!-- BOOKING HISTORY WITH PRINT OPTION -->
+
+    <section class="card" id="history">
+        <h2>📚 Booking History</h2>
+
+        <div th:if="${#lists.isEmpty(bookings)}">
+            No bookings available yet.
+        </div>
+
+        <div class="train-card" th:each="booking : ${bookings}">
+            <div th:id="'booking-ticket-' + ${booking.id}" class="ticket">
+                <h3>🎫 RailNova Booking Ticket</h3>
+
+                <p>Passenger: <strong th:text="${booking.passengerName}"></strong></p>
+                <p>Age: <strong th:text="${booking.age}"></strong></p>
+                <p>Train: <strong th:text="${booking.train.trainName}"></strong></p>
+                <p>Source: <strong th:text="${booking.train.source}"></strong></p>
+                <p>Destination: <strong th:text="${booking.train.destination}"></strong></p>
+                <p>PNR: <strong th:text="${booking.pnr}"></strong></p>
+                <p>Seats: <strong th:text="${booking.seats}"></strong></p>
+                <p>Status: <strong th:text="${booking.status}"></strong></p>
+                <p>Total Fare: ₹<strong th:text="${booking.totalFare}"></strong></p>
+                <p>Booking Date: <strong th:text="${booking.bookingDate}"></strong></p>
+            </div>
+
+            <button type="button"
+                    th:attr="onclick=|printTicket('booking-ticket-${booking.id}')|">
+                🖨️ Print / Save Ticket as PDF
+            </button>
+
+            <form th:action="@{/cancel/{pnr}(pnr=${booking.pnr})}"
+                  method="post"
+                  th:if="${booking.status == 'CONFIRMED'}">
+                <button type="submit">Cancel Ticket</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <h2 style="color:white;">🚆 RailNova</h2>
+    <p>Smart Railway Reservation System</p>
+    <p>Travel Smart. Travel Green.</p>
+    <p>Java Spring Boot Mini Project</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailNova | Lost and Found</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6fc;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #123b70;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000015;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #1456a0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .report {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        a {
+            color: #1456a0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>RailNova Lost and Found</h1>
+    <p style="text-align:center;">
+        Report lost items or items found during your railway journey.
+    </p>
+
+    <div class="card">
+        <h2>Report an Item</h2>
+
+        <form th:action="@{/lost-found/report}"
+              th:object="${newReport}" method="post">
+
+            <label>Passenger Name</label>
+            <input type="text" th:field="*{passengerName}" required>
+
+            <label>Item Name</label>
+            <input type="text" th:field="*{itemName}" required>
+
+            <label>Report Type</label>
+            <select th:field="*{reportType}" required>
+                <option value="">Select report type</option>
+                <option value="LOST">Lost Item</option>
+                <option value="FOUND">Found Item</option>
+            </select>
+
+            <label>Train Number</label>
+            <input type="text" th:field="*{trainNumber}" required>
+
+            <label>Coach Number</label>
+            <input type="text" th:field="*{coachNumber}">
+
+            <label>Description</label>
+            <textarea th:field="*{description}" rows="4"
+                      placeholder="Describe the item..." required></textarea>
+
+            <button type="submit">Submit Report</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Reported Items</h2>
+
+        <div th:if="${#lists.isEmpty(reports)}">
+            <p>No lost or found items reported yet.</p>
+        </div>
+
+        <div class="report" th:each="report : ${reports}">
+            <h3 th:text="${report.itemName}"></h3>
+
+            <p>
+                Type:
+                <span th:text="${report.reportType}"></span>
+            </p>
+
+            <p>
+                Passenger:
+                <span th:text="${report.passengerName}"></span>
+            </p>
+
+            <p>
+                Train:
+                <span th:text="${report.trainNumber}"></span>
+            </p>
+
+            <p>
+                Coach:
+                <span th:text="${report.coachNumber}"></span>
+            </p>
+
+            <p th:text="${report.description}"></p>
+
+            <p>
+                Status:
+                <strong th:text="${report.status}"></strong>
+            </p>
+
+            <p>
+                Report Date:
+                <span th:text="${report.reportDate}"></span>
+            </p>
+        </div>
+    </div>
+
+    <p><a href="/">Back to Home</a></p>
+
+</div>
+</body>
+</html>
